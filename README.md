@@ -145,6 +145,12 @@ npm run ios:open
 
 The web deployment target is the generated `dist/` folder. It can be deployed to any static host, including IIS, nginx, Apache, GitHub Pages, Netlify, Vercel, or Cloudflare Pages.
 
+The GitHub Pages project site is `https://sywan.github.io/QRcodeGen/`. The workflow in `.github/workflows/deploy-pages.yml` builds with `npm run build:pages` and deploys the result whenever web app files are pushed to `main`. This build uses `/QRcodeGen/` as its asset base; the ordinary `npm run build` remains portable for the Chrome Extension, Electron, Capacitor, and other static hosts.
+
+To enable the site in GitHub, open **Settings > Pages > Build and deployment** for `sywan/QRcodeGen` and select **GitHub Actions** as the source. The workflow publishes automatically after that setting is enabled. You can also run it manually from the Actions tab.
+
+The site includes a web app manifest and an offline cache. On supported desktop Chrome or Edge browsers, use the **Install App** button when it appears, or the browser's install control. On iPhone and iPad, use the browser Share menu and **Add to Home Screen**. These web installations use the same hosted app; native Electron and Capacitor packages remain separate distribution options.
+
 For local network preview:
 
 ```bash
