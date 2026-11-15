@@ -1,7 +1,11 @@
 .brand-row > div:nth-child(2) { min-width: 0; }
-.content-type-control, .content-field-grid label { display: grid; gap: 4px; min-width: 0; color: var(--ink); font-size: .8rem; font-weight: 760; }
-.content-type-control { margin-bottom: 10px; }
-.content-type-control select, .content-field-grid input, .content-field-grid textarea {
+.content-type-control { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; min-width: 0; margin-bottom: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: #e9ece4; }
+.content-type-control button { min-width: 0; min-height: 34px; padding: 4px 3px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: .76rem; font-weight: 760; white-space: nowrap; }
+.content-type-control button[aria-pressed="true"] { background: var(--panel-strong); color: var(--accent-dark); box-shadow: 0 1px 4px #17201826; }
+.content-type-control button:hover:not([aria-pressed="true"]) { color: var(--ink); background: #ffffff8c; }
+.content-type-control button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.content-field-grid label { display: grid; gap: 4px; min-width: 0; color: var(--ink); font-size: .8rem; font-weight: 760; }
+.content-field-grid input, .content-field-grid textarea {
   width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--panel-strong);
   color: var(--ink); font-size: .88rem; font-weight: 500;
@@ -44,6 +48,11 @@
 .actions button:active { transform: translateY(1px) scale(.98); }
 .actions button.is-confirmed { box-shadow: 0 0 0 3px #0f766e38; }
 @media (width<=520px) { .action-feedback { text-align: center; } }
+@media (width<=520px) {
+  .theme-grid, .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .image-size-row { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+  .upload-zone { min-height: 102px; padding: 10px 6px; }
+}
 @media (width<=380px) { .content-field-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .source-page-button {

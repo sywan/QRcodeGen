@@ -3,7 +3,7 @@
 QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports web links, email actions, contact cards, center images, interactive icon placement, personal inscriptions, QR styles and color themes, local design presets, PNG and SVG export, a Chrome Extension package, Electron desktop shells, and Capacitor mobile scaffolding.
 
 Developer: Shu-Yen Wan  
-Current version: 1.3.0
+Current version: 1.3.1
 Copyright: Copyright (c) 2026 Shu-Yen Wan
 
 ## Project Status
@@ -193,7 +193,7 @@ npm run package:chrome
 The generated upload package is:
 
 ```text
-release/QR Studio Chrome Extension 1.3.0.zip
+release/QR Studio Chrome Extension 1.3.1.zip
 ```
 
 For development in Chrome:
@@ -258,7 +258,7 @@ The version should stay synchronized across:
 Current version:
 
 ```text
-1.3.0
+1.3.1
 ```
 
 ## Git and Recovery Notes

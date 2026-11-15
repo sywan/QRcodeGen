@@ -5,9 +5,11 @@ const urlInput = document.querySelector('#url-input');
 const urlLabel = document.querySelector('label[for="url-input"]');
 const urlDrop = document.querySelector('#url-drop');
 const urlStatus = document.querySelector('#url-status');
-const selector = document.createElement('label');
+const selector = document.createElement('div');
 selector.className = 'content-type-control';
-selector.innerHTML = '<span id="content-type-label">Content Type</span><select id="content-type"><option value="web">Web link</option><option value="email">Email</option><option value="contact">Contact card</option></select>';
+selector.setAttribute('role', 'group');
+selector.setAttribute('aria-label', 'Content Type');
+selector.innerHTML = '<button type="button" data-type="web" aria-pressed="true">Web link</button><button type="button" data-type="email" aria-pressed="false">Email</button><button type="button" data-type="contact" aria-pressed="false">Contact card</button>';
 urlLabel.parentElement.prepend(selector);
 
 const fields = document.createElement('div');
@@ -28,7 +30,7 @@ fields.innerHTML = `
   <p id="content-status" role="status" aria-live="polite" hidden></p>
   <details id="encoded-content" hidden><summary>Encoded content</summary><pre></pre></details>`;
 urlStatus.after(fields);
-const mode = selector.querySelector('select');
+let currentType = 'web';
 const status = fields.querySelector('#content-status');
 const encoded = fields.querySelector('#encoded-content');
 const get = (id) => fields.querySelector(id).value.trim();
@@ -36,7 +38,8 @@ const zh = () => document.documentElement.lang === 'zh-TW';
 const tr = (en, tw) => zh() ? tw : en;
 
 function refresh() {
-  const type = mode.value;
+  const type = currentType;
+  for (const button of selector.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.type === type));
   window.QRStudioContentType = type;
   urlLabel.hidden = urlInput.hidden = urlDrop.hidden = urlStatus.hidden = type !== 'web';
   for (const panel of fields.querySelectorAll('[data-content]')) panel.hidden = panel.dataset.content !== type;
@@ -85,13 +88,18 @@ function refresh() {
   window.dispatchEvent(new CustomEvent('qrstudio:contentchange', { detail: { type } }));
 }
 
-mode.addEventListener('change', refresh);
+selector.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-type]');
+  if (!button || button.dataset.type === currentType) return;
+  currentType = button.dataset.type;
+  refresh();
+});
 fields.addEventListener('input', refresh);
 window.addEventListener('qrstudio:languagechange', () => {
-  selector.querySelector('span').textContent = tr('Content Type', '內容類型');
-  selector.querySelector('[value="web"]').textContent = tr('Web link', '網頁連結');
-  selector.querySelector('[value="email"]').textContent = tr('Email', '電子郵件');
-  selector.querySelector('[value="contact"]').textContent = tr('Contact card', '電子名片');
+  selector.setAttribute('aria-label', tr('Content Type', '內容類型'));
+  selector.querySelector('[data-type="web"]').textContent = tr('Web link', '網頁連結');
+  selector.querySelector('[data-type="email"]').textContent = tr('Email', '電子郵件');
+  selector.querySelector('[data-type="contact"]').textContent = tr('Contact card', '電子名片');
   const labels = { recipient: ['To', '收件者'], subject: ['Subject', '主旨'], message: ['Message', '內容'], name: ['Name', '姓名'], email: ['Email', '電子郵件'], phone: ['Phone', '電話'], organization: ['Organization', '單位'], website: ['Website', '網站'] };
   for (const node of fields.querySelectorAll('[data-key]')) node.textContent = tr(...labels[node.dataset.key]);
   encoded.querySelector('summary').textContent = tr('Encoded content', '編碼內容');
