@@ -1,4 +1,25 @@
 const UPDATE_NOTICE_KEY = 'qrStudioUpdateNotice';
+const LINK_MENU_ID = 'qrstudio-create-link';
+
+function registerLinkMenu() {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: LINK_MENU_ID,
+      title: 'Create QR with QR Studio',
+      contexts: ['link'],
+      targetUrlPatterns: ['http://*/*', 'https://*/*'],
+    });
+  });
+}
+
+chrome.contextMenus.onClicked.addListener((info) => {
+  if (info.menuItemId !== LINK_MENU_ID || !info.linkUrl) return;
+  try {
+    const target = new URL(info.linkUrl);
+    if (!['http:', 'https:'].includes(target.protocol)) return;
+    chrome.tabs.create({ url: `${chrome.runtime.getURL('app/index.html')}?url=${encodeURIComponent(target.href)}` });
+  } catch { /* Ignore malformed link targets. */ }
+});
 
 const clearUpdateBadge = () => {
   chrome.action.setBadgeText({ text: '' });
@@ -43,6 +64,7 @@ const syncUpdateBadge = async () => {
 };
 
 chrome.runtime.onInstalled.addListener(() => {
+  registerLinkMenu();
   syncUpdateBadge();
 });
 

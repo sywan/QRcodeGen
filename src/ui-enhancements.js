@@ -97,7 +97,7 @@ function renderLanguage() {
 }
 
 function drawEmptyPrompt() {
-  if (language !== 'zh-TW' || urlInput.value.trim()) return;
+  if (language !== 'zh-TW' || (window.QRStudioPayload === undefined ? urlInput.value.trim() : window.QRStudioPayload)) return;
   const context = canvas.getContext('2d');
   const color = context.getImageData(0, 0, 1, 1).data;
   context.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
@@ -105,7 +105,7 @@ function drawEmptyPrompt() {
   context.fillStyle = '#6f7568';
   context.font = '500 28px Inter, system-ui, sans-serif';
   context.textAlign = 'center';
-  context.fillText('輸入網址', 360, 368);
+  context.fillText(window.QRStudioEmptyLabelZh || '輸入網址', 360, 368);
 }
 
 const languageButton = document.createElement('button');

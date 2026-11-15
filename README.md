@@ -1,9 +1,9 @@
 # QR Studio Developer Guide
 
-QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports typed, pasted, and dragged URLs; center images; interactive icon placement; safe center area controls; personal inscriptions; QR style variants; color themes; local design presets; PNG and SVG export; a Chrome Extension package; Electron desktop shells; and Capacitor mobile scaffolding.
+QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports web links, email actions, contact cards, center images, interactive icon placement, personal inscriptions, QR styles and color themes, local design presets, PNG and SVG export, a Chrome Extension package, Electron desktop shells, and Capacitor mobile scaffolding.
 
 Developer: Shu-Yen Wan  
-Current version: 1.2.1
+Current version: 1.3.0
 Copyright: Copyright (c) 2026 Shu-Yen Wan
 
 ## Project Status
@@ -19,6 +19,8 @@ QR Studio generates QR codes locally in the browser. Its core user experience is
 Key capabilities:
 
 - Generate QR codes from typed, pasted, or dragged URLs.
+- Choose Web link, Email (recipient, subject, message), or Contact card (vCard 4.0) content.
+- Right-click an HTTP(S) link in Chrome to create its QR code in the extension editor.
 - Import a center image or logo by file selection or drag-and-drop.
 - Scale the center image beyond 100 percent, crop overflow inside the safe center area, and drag the icon into focus.
 - Show a dotted guide for the safe center area.
@@ -32,6 +34,7 @@ Key capabilities:
 - Export or copy the QR code as PNG.
 - Save up to 20 local design presets, including center images, without saving destination URLs.
 - Export PNG at 720, 1024, 2048, or 4096 px with selectable quiet zones, or export SVG with vector QR modules and a rasterized center badge when artwork or text is present.
+- Output size is the PNG width and height in pixels; outer margin is the blank space on each side measured in QR cells (smallest squares), defaulting to four.
 - Bring the webpage captured when the Chrome Extension popup opened into a blank editor with an explicit button.
 - Receive immediate download/copy feedback, including clipboard errors.
 - Switch the editor and extension popup between English and Traditional Chinese.
@@ -190,7 +193,7 @@ npm run package:chrome
 The generated upload package is:
 
 ```text
-release/QR Studio Chrome Extension 1.2.1.zip
+release/QR Studio Chrome Extension 1.3.0.zip
 ```
 
 For development in Chrome:
@@ -255,7 +258,7 @@ The version should stay synchronized across:
 Current version:
 
 ```text
-1.2.1
+1.3.0
 ```
 
 ## Git and Recovery Notes

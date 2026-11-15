@@ -6,11 +6,13 @@ QR Studio is a polished QR code generator for Chrome that helps you create clean
 
 Use it to turn a URL into a downloadable QR code, then customize the result with color themes, QR module styles, a center image or logo, and a short personal inscription. QR Studio is designed for everyday publishing work: event flyers, classroom materials, business cards, product labels, menus, presentations, portfolio links, and internal team resources.
 
-Version 1.2.1 retains the explicit "Create QR for this page" action, local design presets, PNG size and print-margin options, and SVG export. It removes an overly conservative automatic scan warning that could flag QR codes which scan correctly on phones. The destination URL stays empty until you type, paste, drop, or explicitly import a webpage.
+Version 1.3.0 adds Email and Contact card content types, plus a right-click command for web links. It retains the explicit "Create QR for this page" action, local design presets, PNG size and outer-margin options, and SVG export. The destination URL stays empty until you type, paste, drop, or explicitly import a webpage.
 
 Why install QR Studio?
 
 - Create QR codes quickly from typed, pasted, or dragged URLs.
+- Create email QR codes with recipient, subject, and message, or contact cards with name, email, phone, organization, and website.
+- Right-click an ordinary web link to open it directly in the QR Studio editor.
 - Start with the current website URL directly from the extension popup.
 - Open a blank editor and explicitly bring in the last webpage later; the sample URL is never real QR content.
 - Save local design presets without saving the destination URL.
@@ -31,7 +33,7 @@ QR Studio is useful for anyone who wants QR codes that look more intentional tha
 Privacy note: QR Studio runs locally as a Chrome extension and does not collect, transmit, sell, or share your URL, images, inscriptions, or generated QR codes.
 
 Developer: Shu-Yen Wan
-Version: 1.2.1
+Version: 1.3.0
 
 ## Short Description
 

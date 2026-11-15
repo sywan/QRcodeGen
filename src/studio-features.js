@@ -10,6 +10,7 @@ const isChinese = () => document.documentElement.lang === 'zh-TW';
 const t = (english, chinese) => isChinese() ? chinese : english;
 
 function normalizedUrl() {
+  if (window.QRStudioPayload !== undefined) return window.QRStudioPayload;
   const value = urlInput.value.trim();
   if (!value) return '';
   const candidate = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`;
@@ -40,7 +41,7 @@ async function loadSourcePage() {
     const url = new URL(stored.url);
     if (!['http:', 'https:'].includes(url.protocol)) return;
     sourcePage = stored;
-    sourceButton.hidden = false;
+    sourceButton.hidden = window.QRStudioContentType !== 'web';
     sourceLabel();
   } catch { /* A blank editor remains usable without a remembered page. */ }
 }
@@ -53,6 +54,9 @@ sourceButton.addEventListener('click', () => {
   urlInput.focus();
 });
 loadSourcePage();
+window.addEventListener('qrstudio:contentchange', () => {
+  sourceButton.hidden = !sourcePage || window.QRStudioContentType !== 'web';
+});
 
 if (location.protocol === 'http:' || location.protocol === 'https:') {
   const storeLink = document.createElement('a');
@@ -260,8 +264,8 @@ const exportOptions = document.createElement('div');
 exportOptions.className = 'export-options';
 exportOptions.innerHTML = `
   <label><span id="format-label">Format</span><select id="export-format"><option value="png">PNG</option><option value="svg">SVG</option></select></label>
-  <label><span id="size-label">Size</span><select id="export-size"><option value="720">720 px</option><option value="1024">1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></label>
-  <label><span id="margin-label">Print Margin</span><select id="export-margin"><option value="2">2 modules</option><option value="4" selected>4 modules</option><option value="8">8 modules</option></select></label>`;
+  <label><span id="size-label">Output Size</span><select id="export-size"><option value="720">720 × 720 px</option><option value="1024">1024 × 1024 px</option><option value="2048">2048 × 2048 px</option><option value="4096">4096 × 4096 px</option></select></label>
+  <label><span id="margin-label">Outer Margin</span><select id="export-margin" title="Blank space on each side, measured in the smallest QR squares"><option value="2">2 QR cells</option><option value="4" selected>4 QR cells</option><option value="8">8 QR cells</option></select></label>`;
 document.querySelector('.actions').before(exportOptions);
 const formatSelect = exportOptions.querySelector('#export-format');
 const sizeSelect = exportOptions.querySelector('#export-size');
@@ -277,7 +281,7 @@ function exportColors() {
 
 function getExportCanvas(size = Number(sizeSelect.value)) {
   const url = normalizedUrl();
-  if (!url) throw new Error('Destination URL is empty');
+  if (!url) throw new Error('QR content is empty');
   const count = QRCode.create(url, { errorCorrectionLevel: 'H' }).modules.size;
   const margin = Number(marginSelect.value);
   const unit = size / (count + 2 * margin);
@@ -326,9 +330,10 @@ function renderFeatureLanguage() {
   presetDelete.setAttribute('aria-label', presetDelete.title);
   if (presetMessage) presetStatus.textContent = t(...presetMessage);
   exportOptions.querySelector('#format-label').textContent = t('Format', '格式');
-  exportOptions.querySelector('#size-label').textContent = t('Size', '尺寸');
-  exportOptions.querySelector('#margin-label').textContent = t('Print Margin', '印刷留白');
-  [...marginSelect.options].forEach((option) => { option.textContent = t(`${option.value} modules`, `${option.value} 格`); });
+  exportOptions.querySelector('#size-label').textContent = t('Output Size', '輸出尺寸');
+  exportOptions.querySelector('#margin-label').textContent = t('Outer Margin', '外圍留白');
+  marginSelect.title = t('Blank space on each side, measured in the smallest QR squares', '四周留白，以 QR Code 最小方格的寬度計算');
+  [...marginSelect.options].forEach((option) => { option.textContent = t(`${option.value} QR cells`, `${option.value} 小格`); });
   downloadButton.textContent = t(`Download ${formatSelect.value.toUpperCase()}`, `下載 ${formatSelect.value.toUpperCase()}`);
   if (sourcePage) sourceLabel();
 }
