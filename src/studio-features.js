@@ -1,5 +1,4 @@
 import QRCode from 'qrcode';
-import jsQR from 'jsqr';
 import { buildVectorSvg } from './vector-export.js';
 
 const urlInput = document.querySelector('#url-input');
@@ -267,11 +266,6 @@ document.querySelector('.actions').before(exportOptions);
 const formatSelect = exportOptions.querySelector('#export-format');
 const sizeSelect = exportOptions.querySelector('#export-size');
 const marginSelect = exportOptions.querySelector('#export-margin');
-const scanStatus = document.createElement('p');
-scanStatus.className = 'scan-status';
-scanStatus.setAttribute('role', 'status');
-scanStatus.setAttribute('aria-live', 'polite');
-document.querySelector('#qr-stage').after(scanStatus);
 
 function exportColors() {
   const swatch = document.querySelector('.theme-button[aria-checked="true"] .swatch');
@@ -297,39 +291,6 @@ function getExportCanvas(size = Number(sizeSelect.value)) {
   return output;
 }
 
-function checkScan() {
-  if (!normalizedUrl()) { scanStatus.textContent = ''; scanStatus.dataset.state = ''; return false; }
-  if (downloadButton.disabled) {
-    scanStatus.textContent = t('Adjust the inscription before exporting.', '請先調整題字，再匯出。');
-    scanStatus.dataset.state = 'warning';
-    return false;
-  }
-  try {
-    const output = getExportCanvas(720);
-    const pixels = output.getContext('2d').getImageData(0, 0, 720, 720);
-    const result = jsQR(pixels.data, 720, 720, { inversionAttempts: 'attemptBoth' });
-    if (result?.data === normalizedUrl()) {
-      scanStatus.textContent = t('Scan check passed. Test the final print with a phone.', '解碼檢查通過；印刷前仍請用手機試掃。');
-      scanStatus.dataset.state = 'pass';
-      return true;
-    }
-  } catch { /* Treat decoder or canvas failures as unverified, not as proof of invalidity. */ }
-  scanStatus.textContent = t('Scan could not be verified. Try Square style, stronger contrast, a smaller center area or shorter URL.', '無法驗證掃描。請試用方形樣式、提高對比、縮小中央區或縮短網址。');
-  scanStatus.dataset.state = 'warning';
-  return false;
-}
-
-let scanTimer;
-function scheduleScan() {
-  clearTimeout(scanTimer);
-  scanTimer = setTimeout(checkScan, 320);
-}
-document.querySelector('#qr-form').addEventListener('input', scheduleScan);
-document.querySelector('#qr-form').addEventListener('change', scheduleScan);
-document.querySelector('.control-panel').addEventListener('click', scheduleScan);
-document.querySelector('#qr-frame').addEventListener('pointerup', scheduleScan);
-new MutationObserver(scheduleScan).observe(document.querySelector('#image-status'), { childList: true, characterData: true, subtree: true });
-
 function saveFile(blob, name) {
   const link = document.createElement('a');
   const objectUrl = URL.createObjectURL(blob);
@@ -352,7 +313,7 @@ async function download() {
   saveFile(blob, 'qr-code.png');
 }
 
-window.QRStudioFeatures = { getExportCanvas, checkBeforeExport: checkScan, download };
+window.QRStudioFeatures = { getExportCanvas, download };
 
 function renderFeatureLanguage() {
   presetsPanel.querySelector('#presets-heading').textContent = t('Saved Designs', '已存設計');
@@ -370,9 +331,7 @@ function renderFeatureLanguage() {
   [...marginSelect.options].forEach((option) => { option.textContent = t(`${option.value} modules`, `${option.value} 格`); });
   downloadButton.textContent = t(`Download ${formatSelect.value.toUpperCase()}`, `下載 ${formatSelect.value.toUpperCase()}`);
   if (sourcePage) sourceLabel();
-  if (scanStatus.textContent) checkScan();
 }
 formatSelect.addEventListener('change', renderFeatureLanguage);
 window.addEventListener('qrstudio:languagechange', renderFeatureLanguage);
 renderFeatureLanguage();
-scheduleScan();

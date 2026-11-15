@@ -6,7 +6,7 @@ QR Studio is a polished QR code generator for Chrome that helps you create clean
 
 Use it to turn a URL into a downloadable QR code, then customize the result with color themes, QR module styles, a center image or logo, and a short personal inscription. QR Studio is designed for everyday publishing work: event flyers, classroom materials, business cards, product labels, menus, presentations, portfolio links, and internal team resources.
 
-Version 1.2.0 adds an explicit "Create QR for this page" action plus a "Use last webpage" button in the blank editor. It also adds local design presets, scan verification, PNG size and print-margin options, and SVG export. The destination URL stays empty until you type, paste, drop, or explicitly import a webpage.
+Version 1.2.1 retains the explicit "Create QR for this page" action, local design presets, PNG size and print-margin options, and SVG export. It removes an overly conservative automatic scan warning that could flag QR codes which scan correctly on phones. The destination URL stays empty until you type, paste, drop, or explicitly import a webpage.
 
 Why install QR Studio?
 
@@ -14,7 +14,6 @@ Why install QR Studio?
 - Start with the current website URL directly from the extension popup.
 - Open a blank editor and explicitly bring in the last webpage later; the sample URL is never real QR content.
 - Save local design presets without saving the destination URL.
-- Check the rendered QR with a decoder and see clear guidance when scanning cannot be verified.
 - Add a center image or logo, scale it up, crop it naturally, and drag it into position.
 - Adjust the safe center area so the icon and inscription stay within a scan-friendly region.
 - Add a short personal inscription, move it within the center area, tune its font size, and choose from preset or custom text colors.
@@ -32,7 +31,7 @@ QR Studio is useful for anyone who wants QR codes that look more intentional tha
 Privacy note: QR Studio runs locally as a Chrome extension and does not collect, transmit, sell, or share your URL, images, inscriptions, or generated QR codes.
 
 Developer: Shu-Yen Wan
-Version: 1.2.0
+Version: 1.2.1
 
 ## Short Description
 

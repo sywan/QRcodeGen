@@ -1,9 +1,9 @@
 # QR Studio Developer Guide
 
-QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports typed, pasted, and dragged URLs; center images; interactive icon placement; safe center area controls; personal inscriptions; QR style variants; color themes; local design presets; scan verification; PNG and SVG export; a Chrome Extension package; Electron desktop shells; and Capacitor mobile scaffolding.
+QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports typed, pasted, and dragged URLs; center images; interactive icon placement; safe center area controls; personal inscriptions; QR style variants; color themes; local design presets; PNG and SVG export; a Chrome Extension package; Electron desktop shells; and Capacitor mobile scaffolding.
 
 Developer: Shu-Yen Wan  
-Current version: 1.2.0
+Current version: 1.2.1
 Copyright: Copyright (c) 2026 Shu-Yen Wan
 
 ## Project Status
@@ -22,16 +22,15 @@ Key capabilities:
 - Import a center image or logo by file selection or drag-and-drop.
 - Scale the center image beyond 100 percent, crop overflow inside the safe center area, and drag the icon into focus.
 - Show a dotted guide for the safe center area.
-- Adjust the safe center area from none to a large scan-conscious center blank.
+- Adjust the safe center area's width from none to 34 percent of the QR canvas.
 - Add a short personal inscription with optional center image.
 - Move inscription text within the safe center area.
 - Adjust inscription text size and text color.
-- Warn users when an inscription is too large or likely to harm scan reliability.
+- Warn when an inscription does not fit inside the selected center area.
 - Choose QR module styles while preserving the square style as default.
 - Choose polished color themes.
 - Export or copy the QR code as PNG.
 - Save up to 20 local design presets, including center images, without saving destination URLs.
-- Check whether the rendered QR can be decoded before exporting; an unverified result is a warning, not a universal claim that the code cannot scan.
 - Export PNG at 720, 1024, 2048, or 4096 px with selectable quiet zones, or export SVG with vector QR modules and a rasterized center badge when artwork or text is present.
 - Bring the webpage captured when the Chrome Extension popup opened into a blank editor with an explicit button.
 - Receive immediate download/copy feedback, including clipboard errors.
@@ -191,7 +190,7 @@ npm run package:chrome
 The generated upload package is:
 
 ```text
-release/QR Studio Chrome Extension 1.2.0.zip
+release/QR Studio Chrome Extension 1.2.1.zip
 ```
 
 For development in Chrome:
@@ -256,7 +255,7 @@ The version should stay synchronized across:
 Current version:
 
 ```text
-1.2.0
+1.2.1
 ```
 
 ## Git and Recovery Notes

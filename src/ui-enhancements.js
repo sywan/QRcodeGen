@@ -173,7 +173,6 @@ downloadButton.addEventListener('click', async (event) => {
   if (downloadButton.disabled) return;
   try {
     if (window.QRStudioFeatures?.download) {
-      await window.QRStudioFeatures.checkBeforeExport();
       await window.QRStudioFeatures.download();
       showFeedback(downloadButton, 'Download started', '已開始下載');
       return;
@@ -196,7 +195,6 @@ copyButton.addEventListener('click', async (event) => {
     return;
   }
   try {
-    await window.QRStudioFeatures?.checkBeforeExport?.();
     const output = window.QRStudioFeatures?.getExportCanvas?.() || canvas;
     const blob = await new Promise((resolve, reject) => output.toBlob((result) => result ? resolve(result) : reject(new Error('PNG encoding failed')), 'image/png'));
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);

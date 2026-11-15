@@ -68,7 +68,4 @@
 .export-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; width: min(100%,560px); justify-self: end; }
 .export-options label { display: grid; gap: 4px; color: var(--muted); font-size: .76rem; font-weight: 740; }
 .export-options select { width: 100%; }
-.scan-status { margin: -10px 0 -6px; min-height: 18px; color: var(--muted); font-size: .8rem; text-align: center; }
-.scan-status[data-state="pass"] { color: var(--accent-dark); }
-.scan-status[data-state="warning"] { color: #9a3412; font-weight: 700; }
 .actions { flex-wrap: wrap; }

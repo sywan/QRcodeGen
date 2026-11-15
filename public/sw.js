@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qr-studio-web-v2';
+const CACHE_NAME = 'qr-studio-web-v3';
 const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', (event) => {
