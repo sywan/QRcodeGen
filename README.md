@@ -1,9 +1,9 @@
 # QR Studio Developer Guide
 
-QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports typed, pasted, and dragged URLs; center images; interactive icon placement; safe center area controls; personal inscriptions; QR style variants; color themes; PNG export; a Chrome Extension package; Electron desktop shells; and Capacitor mobile scaffolding.
+QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports typed, pasted, and dragged URLs; center images; interactive icon placement; safe center area controls; personal inscriptions; QR style variants; color themes; local design presets; scan verification; PNG and SVG export; a Chrome Extension package; Electron desktop shells; and Capacitor mobile scaffolding.
 
 Developer: Shu-Yen Wan  
-Current version: 1.1.2  
+Current version: 1.2.0
 Copyright: Copyright (c) 2026 Shu-Yen Wan
 
 ## Project Status
@@ -30,6 +30,14 @@ Key capabilities:
 - Choose QR module styles while preserving the square style as default.
 - Choose polished color themes.
 - Export or copy the QR code as PNG.
+- Save up to 20 local design presets, including center images, without saving destination URLs.
+- Check whether the rendered QR can be decoded before exporting; an unverified result is a warning, not a universal claim that the code cannot scan.
+- Export PNG at 720, 1024, 2048, or 4096 px with selectable quiet zones, or export SVG with vector QR modules and a rasterized center badge when artwork or text is present.
+- Bring the webpage captured when the Chrome Extension popup opened into a blank editor with an explicit button.
+- Receive immediate download/copy feedback, including clipboard errors.
+- Switch the editor and extension popup between English and Traditional Chinese.
+- Keep the destination URL empty by default; `https://example.com` is a hint only.
+- Start from the current Chrome tab with one click (web pages only).
 - Package as a Chrome Extension.
 - Package as Electron desktop apps.
 - Sync the web build into Capacitor Android and iOS projects.
@@ -183,7 +191,7 @@ npm run package:chrome
 The generated upload package is:
 
 ```text
-release/QR Studio Chrome Extension 1.1.2.zip
+release/QR Studio Chrome Extension 1.2.0.zip
 ```
 
 For development in Chrome:
@@ -248,7 +256,7 @@ The version should stay synchronized across:
 Current version:
 
 ```text
-1.1.2
+1.2.0
 ```
 
 ## Git and Recovery Notes

@@ -6,17 +6,24 @@ QR Studio is a polished QR code generator for Chrome that helps you create clean
 
 Use it to turn a URL into a downloadable QR code, then customize the result with color themes, QR module styles, a center image or logo, and a short personal inscription. QR Studio is designed for everyday publishing work: event flyers, classroom materials, business cards, product labels, menus, presentations, portfolio links, and internal team resources.
 
-Version 1.1.2 adds Chrome extension update notifications. When Chrome has a newer QR Studio extension build ready, the extension popup can notify the user and offer a simple choice to ignore the notice or upgrade by reloading the extension into the updated build.
+Version 1.2.0 adds an explicit "Create QR for this page" action plus a "Use last webpage" button in the blank editor. It also adds local design presets, scan verification, PNG size and print-margin options, and SVG export. The destination URL stays empty until you type, paste, drop, or explicitly import a webpage.
 
 Why install QR Studio?
 
 - Create QR codes quickly from typed, pasted, or dragged URLs.
+- Start with the current website URL directly from the extension popup.
+- Open a blank editor and explicitly bring in the last webpage later; the sample URL is never real QR content.
+- Save local design presets without saving the destination URL.
+- Check the rendered QR with a decoder and see clear guidance when scanning cannot be verified.
 - Add a center image or logo, scale it up, crop it naturally, and drag it into position.
 - Adjust the safe center area so the icon and inscription stay within a scan-friendly region.
 - Add a short personal inscription, move it within the center area, tune its font size, and choose from preset or custom text colors.
 - Choose from multiple visual styles, including square, rounded, dotted, soft, mosaic, and capsule QR modules.
 - Choose from multiple color themes for a more polished look.
 - Export or copy the finished QR code as a PNG.
+- Choose PNG size and print margin, or export a vector-module SVG.
+- See immediate confirmation or a clear error when downloading or copying.
+- Switch between English and Traditional Chinese.
 - Use a compact, focused interface that opens directly from Chrome.
 - Work locally in your browser. QR Studio does not require an account, backend service, or cloud upload.
 
@@ -25,7 +32,7 @@ QR Studio is useful for anyone who wants QR codes that look more intentional tha
 Privacy note: QR Studio runs locally as a Chrome extension and does not collect, transmit, sell, or share your URL, images, inscriptions, or generated QR codes.
 
 Developer: Shu-Yen Wan
-Version: 1.1.2
+Version: 1.2.0
 
 ## Short Description
 

@@ -21,7 +21,7 @@ body {
 
 .popup-shell {
   display: grid;
-  gap: 16px;
+  gap: 10px;
   padding: 18px;
 }
 
@@ -126,3 +126,9 @@ button:disabled {
   color: #6b7280;
   font-size: 11px;
 }
+
+.popup-footer { display: flex; align-items: center; gap: 8px; }
+.popup-footer .credit { flex: 1; min-width: 0; }
+.language-toggle { width: auto; min-height: 30px; padding: 0 9px; font-size: 11px; }
+.page-status { margin: -3px 0 0; min-height: 16px; color: #9a3412; }
+.page-status:empty { min-height: 0; }

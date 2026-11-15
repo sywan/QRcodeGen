@@ -2,7 +2,7 @@
 
 Install this folder as an unpacked Chrome extension, or install the packaged zip in `release/`.
 
-The toolbar button opens a compact QR Studio popup. Use **Open QR Studio** to launch the app in a Chrome extension tab.
+The toolbar button opens a compact QR Studio popup. While viewing a website, choose **Create QR for this page** to launch the editor with that website's URL, or **Open Blank Studio** to start with an empty destination field. A blank extension editor also offers an explicit **Use last webpage** button for the page captured when the popup opened. The sample URL is a placeholder only. Chrome internal pages and other non-web URLs cannot be imported. The popup and editor each offer an English/Traditional Chinese toggle.
 
 ## Install or reload
 

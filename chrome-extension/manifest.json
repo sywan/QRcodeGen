@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "QR Studio",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "A portable QR code generator with center image, icon focus, and inscription controls.",
   "author": "Shu-Yen Wan",
   "icons": {
@@ -24,6 +24,7 @@
     "service_worker": "background.js"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab"
   ]
 }

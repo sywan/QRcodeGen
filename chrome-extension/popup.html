@@ -12,19 +12,21 @@
         <img src="icons/icon-48.png" alt="" class="brand-icon" />
         <div>
           <h1>QR Studio</h1>
-          <p>Generate polished QR codes with icons and inscriptions.</p>
+          <p id="popup-description">Generate polished QR codes with icons and inscriptions.</p>
         </div>
       </div>
-      <button id="open-app" type="button">Open QR Studio</button>
+      <button id="current-page" type="button" disabled>Create QR for this page</button>
+      <button id="open-app" class="secondary-button" type="button">Open Blank Studio</button>
+      <p class="page-status" id="page-status" role="status" aria-live="polite"></p>
       <section class="update-notice" id="update-notice" hidden>
-        <strong>Update available</strong>
-        <p>QR Studio <span id="update-version"></span> is ready. Upgrade now to use the latest extension build.</p>
+        <strong id="update-heading">Update available</strong>
+        <p id="update-description"></p>
         <div class="update-actions">
           <button class="secondary-button" id="ignore-update" type="button">Ignore</button>
           <button id="apply-update" type="button">Upgrade</button>
         </div>
       </section>
-      <p class="credit">Copyright (c) 2026 Shu-Yen Wan · Version <span id="extension-version"></span></p>
+      <div class="popup-footer"><p class="credit">Copyright (c) 2026 Shu-Yen Wan · <span id="version-label">Version</span> <span id="extension-version"></span></p><button id="popup-language" class="language-toggle" type="button">繁中</button></div>
     </main>
     <script src="popup.js"></script>
   </body>
