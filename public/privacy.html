@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QR Studio Chrome extension privacy policy and local data handling.">
+  <title>Privacy Policy | QR Studio</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172018; background: #f2f4ef; line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { border-bottom: 1px solid #d8ded7; background: #fff; }
+    .wrap { width: min(calc(100% - 36px), 760px); margin: auto; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+    header strong { font-size: 1.1rem; }
+    a { color: #0b5b55; }
+    main { padding: 36px 0 70px; }
+    h1 { margin: 0 0 6px; font-size: 2rem; line-height: 1.2; }
+    h2 { margin: 32px 0 8px; font-size: 1.15rem; }
+    p, li { max-width: 70ch; }
+    ul { padding-left: 22px; }
+    .date { margin-top: 0; color: #64716b; font-size: .9rem; }
+    .summary { border-left: 3px solid #0f766e; padding-left: 15px; font-weight: 650; }
+    .translation { border-top: 1px solid #d8ded7; margin-top: 44px; padding-top: 10px; }
+    footer { border-top: 1px solid #d8ded7; padding: 18px 0 32px; color: #64716b; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><strong>QR Studio</strong><a href="./">Open the app</a></div></header>
+  <main class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="date">QR Studio Chrome extension · Effective November 15, 2026 · Developer: Shu-Yen Wan</p>
+    <p class="summary">QR Studio creates QR codes on your device. The extension does not send QR content, imported images, or browsing URLs to the developer or to an analytics service.</p>
+
+    <h2>Information the extension handles</h2>
+    <ul>
+      <li>When you open the extension popup, QR Studio reads the active tab's URL and title to offer the visible “Create QR for this page” and recent-page actions. It does not read page contents or monitor browsing in the background.</li>
+      <li>When you choose “Create QR with QR Studio” from a link's right-click menu, it reads that clicked HTTP(S) link URL to open the editor with the link filled in.</li>
+      <li>QR Studio processes what you enter or import in the editor: URLs, email and contact-card fields, images, inscriptions, color and style settings, and generated QR codes.</li>
+    </ul>
+
+    <h2>Local storage and retention</h2>
+    <ul>
+      <li>Chrome session storage keeps the last active page URL and title so you can explicitly reuse it. The app offers that page for up to 30 minutes; Chrome session storage is cleared when the browser session ends.</li>
+      <li>Chrome local storage keeps only extension update-notice and ignore state. Local storage keeps your language choice.</li>
+      <li>If you choose to save a design, IndexedDB keeps its appearance settings and optional reduced center image on your device until you delete the design or clear the extension's local data. Saved designs do not include destination URLs or email/contact-card content.</li>
+      <li>Copying a QR code writes its image to your clipboard only when you press Copy. Downloading saves it to your device only when you press Download.</li>
+    </ul>
+
+    <h2>Sharing and external services</h2>
+    <p>QR Studio has no account, analytics, advertising, or developer-operated server for QR generation. It does not sell or share the data above with the developer or third parties. A person who scans a QR code you choose to share can read its encoded content. Following an external link, including the Chrome Web Store or support link, is subject to that destination's own privacy practices.</p>
+
+    <h2>Limited Use</h2>
+    <p>QR Studio uses information obtained through Chrome APIs only to provide its user-requested QR creation and update-notice features. The use of information received from Google APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. It is not used for advertising, profiling, or unrelated purposes.</p>
+
+    <h2>Your choices and contact</h2>
+    <p>You can avoid importing the current page, clear or replace editor fields, delete saved designs, or remove the extension and its local data. For privacy questions, contact the developer through <a href="https://github.com/sywan/QRcodeGen/issues">QR Studio support</a>.</p>
+
+    <section class="translation" lang="zh-Hant">
+      <h2>繁體中文摘要</h2>
+      <p>QR Studio 在你的裝置上產生 QR Code，不會把 QR 內容、匯入圖片或瀏覽網址傳送給開發者或分析服務。開啟擴充功能時，它會讀取目前分頁的網址與標題，以提供「為這個網頁建立 QR」及最近網頁功能；點選連結右鍵命令時，只讀取該連結網址。輸入的電子郵件、名片資料、圖片及題字只在本機處理。</p>
+      <p>最近網頁暫存在 Chrome 工作階段儲存空間，最多顯示 30 分鐘；已存設計與語言設定留在本機，直到你刪除或清除擴充功能資料。複製或下載只會在你按下對應按鈕後執行。你主動分享的 QR Code 可由掃描者讀取其內容。QR Studio 遵守 Chrome Web Store 使用者資料政策及 Limited Use 規定，不將資料用於廣告或側寫。隱私問題可透過上方支援連結聯絡開發者。</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Copyright © 2026 Shu-Yen Wan</div></footer>
+</body>
+</html>
