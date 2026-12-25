@@ -1,4 +1,4 @@
-# QR Studio Developer Guide
+# QR Studio · 碼藝工坊 Developer Guide
 
 QR Studio is a portable QR code generator for creating polished, branded QR codes. It supports web links, email actions, contact cards, center images, interactive icon placement, personal inscriptions, QR styles and color themes, local design presets, PNG and SVG export, a Chrome Extension package, Electron desktop shells, and Capacitor mobile scaffolding.
 
