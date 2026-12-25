@@ -13,7 +13,7 @@ Minimum version required to store current data is: `+c+`.
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
         <div>
-          <h1>QR Studio · 碼藝工坊</h1>
+          <h1><span class="brand-name-en">QR Studio</span><span class="brand-name-zh">· 碼藝工坊</span></h1>
         </div>
       </div>
 
