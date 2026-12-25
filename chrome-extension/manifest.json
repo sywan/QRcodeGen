@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "QR Studio · 碼藝工坊",
-  "version": "1.3.1",
-  "description": "A portable QR code generator with center image, icon focus, and inscription controls.",
+  "version": "1.4.0",
+  "description": "Create customizable QR codes for links, email, and contacts with images, inscriptions, and PNG or SVG export.",
   "author": "Shu-Yen Wan",
   "icons": {
     "16": "icons/icon-16.png",

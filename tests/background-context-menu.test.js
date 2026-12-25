@@ -20,7 +20,7 @@ test('Chrome link menu opens the editor for HTTP(S) links only', () => {
       onUpdateAvailable: event('update'),
       onMessage: event('message'),
       getURL(path) { return `chrome-extension://test/${path}`; },
-      getManifest() { return { version: '1.3.1' }; },
+      getManifest() { return { version: '1.4.0' }; },
     },
     tabs: { create(tab) { tabs.push(tab); } },
     storage: { local: { async get() { return {}; }, async remove() {} } },
