@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qr-studio-web-v5';
+const CACHE_NAME = 'qr-studio-web-v6';
 const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', (event) => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     try {
-      const response = await fetch(request);
+      const response = await fetch(request, request.mode === 'navigate' ? { cache: 'no-store' } : undefined);
       if (response.ok) await cache.put(request, response.clone());
       return response;
     } catch {
