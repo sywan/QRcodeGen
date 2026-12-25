@@ -95,3 +95,9 @@
 .export-options label { display: grid; gap: 4px; color: var(--muted); font-size: .76rem; font-weight: 740; }
 .export-options select { width: 100%; }
 .actions { flex-wrap: wrap; }
+
+/* Keep the bilingual product name legible beside the language switch. */
+.brand-row .mark{flex:none}
+.brand-row h1{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.3em;row-gap:.08em;font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.08}
+.brand-row h1 span{white-space:nowrap}
+.brand-row .brand-name-zh{font-size:.72em;letter-spacing:.01em}
